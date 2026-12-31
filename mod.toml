@@ -1,0 +1,7 @@
+id = "PartSearch"
+name = "Part Search"
+version = "0.1.0"
+author = "Onyx"
+
+[StarMap]
+EntryAssembly = "PartSearch"
