@@ -7,13 +7,14 @@ using HarmonyLib;
 using KSA;
 using RenderCore.Input;
 using StarMap.API;
+using QoLity;
 
 namespace PartSearch;
 
 // A search box above the parts in the vehicle editor. While something is typed in it, parts of every category are
 // shown, as long as all the words are somewhere in their name, id or tags.
 [StarMapMod]
-public class Mod
+public partial class Mod
 {
     private const string ModName = "PartSearch";
 
@@ -33,6 +34,7 @@ public class Mod
             var window = AccessTools.Inner(typeof(VehicleEditor), "PartWindow") ?? throw new MissingMemberException("PartWindow");
             harmony.Patch(AccessTools.Method(window, "OnDrawUi"), transpiler: new HarmonyMethod(typeof(Mod), nameof(AddSearch)));
             harmony.Patch(AccessTools.Method(typeof(Program), "DispatchKeyEvent"), prefix: new HarmonyMethod(typeof(Mod), nameof(BeforeKey)));
+            QoLityMenu.Add(5, PageName, DrawPage);
             Log("ready");
         }
         catch (Exception e) { Log($"could not start, the game may have changed: {e.Message}"); }

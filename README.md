@@ -8,6 +8,10 @@ A search box above the parts in the vehicle editor of Kitten Space Agency.
 - The size filter keeps working.
 - **Ctrl+F** jumps to the search box, and the X next to it clears it.
 
+## The QoLity menu
+
+This is one of the seven QoLity mods (QoL is for quality of life). They share one menu, **Mods > QoLity**, with a page for each one you have. Every mod works on its own too: the menu then shows only that one.
+
 ## Install
 
 1. You need the StarMap mod loader.
